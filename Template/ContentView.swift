@@ -14,7 +14,9 @@ struct ContentView: View {
         if hasCompletedOnboarding {
             Main()
         } else {
-            Onboarding()
+            Onboarding {
+                hasCompletedOnboarding = true
+            }
         }
     }
 }

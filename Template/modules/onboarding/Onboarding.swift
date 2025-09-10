@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct Onboarding: View {
+    var onFinish: () -> Void = {}
+
     @State private var step = 0
 
     private let steps: [Step] = [
@@ -42,9 +44,10 @@ struct Onboarding: View {
                     Text("Go Back").padding().foregroundColor(.white)
                 }
                 .padding()
+                .opacity(step == 0 ? 0 : 1)
                 Spacer()
                 Button(action: nextStep) {
-                    HStack { Text("Continue"); Image(systemName: "arrow.forward") }
+                    HStack { Text(step == 2 ? "Finish" : "Continue"); Image(systemName: "arrow.forward") }
                         .foregroundColor(.white)
                 }
                 .padding()
@@ -78,7 +81,15 @@ struct Onboarding: View {
         }
     }
 
-    private func nextStep() { withAnimation { step = min(step + 1, 2) } }
+    private func nextStep() {
+        if step == 2 {
+            onFinish()
+            return
+        }
+
+        withAnimation { step += 1 }
+    }
+
     private func prevStep() { withAnimation { step = max(step - 1, 0) } }
 }
 
