@@ -7,16 +7,23 @@
 
 import SwiftUI
 
+enum Template {
+    case onboarding, main, auth
+}
+
 struct ContentView: View {
-    @State private var hasCompletedOnboarding = false
+    @State private var template: Template = .auth
 
     var body: some View {
-        if hasCompletedOnboarding {
-            Main()
-        } else {
+        switch template {
+        case .onboarding:
             Onboarding {
-                hasCompletedOnboarding = true
+                template = .main
             }
+        case .main:
+            Main()
+        case .auth:
+            Auth()
         }
     }
 }

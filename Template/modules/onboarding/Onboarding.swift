@@ -47,7 +47,7 @@ struct Onboarding: View {
                 .opacity(step == 0 ? 0 : 1)
                 Spacer()
                 Button(action: nextStep) {
-                    HStack { Text(step == 2 ? "Finish" : "Continue"); Image(systemName: "arrow.forward") }
+                    HStack { Text(step == 2 ? "Sign Up" : "Continue"); Image(systemName: "arrow.forward") }
                         .foregroundColor(.white)
                 }
                 .padding()
@@ -71,6 +71,7 @@ struct Onboarding: View {
                            alignment: .leading)
                     .offset(x: -CGFloat(step) * geo.size.width)
                     .animation(.easeInOut(duration: 0.45), value: step)
+                    .shadow(radius: 8)
 
                 StarField(starCount: 80, size: geo.size, seed: 42, xOffset: CGFloat(step) * geo.size.width * 0.25)
                     .ignoresSafeArea()
