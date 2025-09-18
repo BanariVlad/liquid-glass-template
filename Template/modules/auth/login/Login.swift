@@ -13,11 +13,13 @@ struct Login: View {
     var body: some View {
         PinchedCard {
             VStack(spacing: 24) {
-                Text("Login").font(.title2.bold())
+                Text("Login").font(.title.bold())
+
                 TextField("Email", text: .constant(""))
-                    .textFieldStyle(.roundedBorder)
+                    .textFieldStyle(Input())
+
                 SecureField("Password", text: .constant(""))
-                    .textFieldStyle(.roundedBorder)
+                    .textFieldStyle(Input())
                     .padding(.bottom, 100)
 
                 VStack(spacing: 16) {
@@ -27,8 +29,10 @@ struct Login: View {
                         .padding(.top, 35)
                         .pinchAnchor()
 
-//                    Button("Register") {}
-//                        .buttonStyle(.bordered)
+                    Text("Don't have an account?")
+                        .foregroundStyle(Color.highlight)
+                        .padding()
+                        .padding(.top, 100)
                 }
             }
         }

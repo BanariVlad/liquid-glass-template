@@ -13,7 +13,7 @@ struct Primary: ButtonStyle {
         configuration.label
             .frame(maxWidth: .infinity)
             .padding(.horizontal, 24)
-            .padding(.vertical, 8)
+            .padding(.vertical, 12)
             .background(
                 RoundedRectangle(cornerRadius: 12)
                     .fill(configuration.isPressed ? Color.highlight.opacity(0.7) : Color.highlight)
